@@ -2308,6 +2308,20 @@ Apresentar um relatório final com:
 - **Paginação — mantida como limitação:** O README confirma que a API/painel não introduz paginação.
 - **Suíte automatizada permanente do backend — limitação mantida:** Os registros descrevem testes temporários removidos e não indicam uma suíte permanente.
 
+## Ajuste complementar — Visibilidade da senha no login
+
+- **Ferramenta utilizada:** Copilot SDK no VS Code.
+- **Finalidade:** Adicionar ao campo de senha do login um controle visual para mostrar ou ocultar o valor digitado.
+- **Prompt completo efetivamente utilizado:**
+
+```text
+no campo Senha adicione um icone de olho dentro do campo para o usuario poder clicar e mostrar ou ocultar a senha digitada
+```
+
+- **Arquivos alterados:** `frontend/src/views/LoginView.vue` e `frontend/src/styles/global.css`.
+- **Implementação:** Foi adicionado um botão com ícone de olho dentro do campo de senha do login. O controle alterna entre mostrar e ocultar a senha e informa seu estado com rótulos acessíveis. Não foram adicionadas dependências; cadastro, área administrativa e backend não foram alterados.
+- **Verificações executadas:** `npm run build` passou com Vite 8.4.4, transformando 43 módulos. No navegador local, um valor fictício foi mostrado e ocultado pelo botão e removido do campo ao final. O formulário não foi enviado; não houve teste de autenticação ou chamada à API.
+
 ## Modelo para novos registros
 
 Acrescente uma seção por etapa somente depois de utilizar o prompt correspondente. Registre o texto integral real, a ferramenta, a finalidade, o resultado e o que foi aproveitado, alterado ou descartado. Se o original não estiver disponível, use exatamente:

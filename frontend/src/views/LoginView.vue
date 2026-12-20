@@ -26,14 +26,52 @@
       />
 
       <label for="login-password">Senha</label>
-      <input
-        id="login-password"
-        v-model="password"
-        type="password"
-        name="senha"
-        autocomplete="current-password"
-        required
-      />
+      <div class="auth-password-field">
+        <input
+          id="login-password"
+          v-model="password"
+          :type="passwordVisible ? 'text' : 'password'"
+          name="senha"
+          autocomplete="current-password"
+          required
+        />
+        <button
+          class="password-visibility-toggle"
+          type="button"
+          :aria-label="passwordVisible ? 'Ocultar senha' : 'Mostrar senha'"
+          :aria-pressed="passwordVisible"
+          @click="passwordVisible = !passwordVisible"
+        >
+          <svg
+            v-if="passwordVisible"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 3l18 18" />
+            <path d="M10.6 10.6a2 2 0 002.8 2.8" />
+            <path d="M9.9 5.1A11 11 0 0112 5c6.4 0 10 7 10 7a15.7 15.7 0 01-4.1 4.8" />
+            <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.8 10.8 0 004.1-.8" />
+          </svg>
+          <svg
+            v-else
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+      </div>
 
       <button type="submit" :disabled="loading">
         {{ loading ? 'Entrando...' : 'Entrar' }}
@@ -56,6 +94,7 @@ const route = useRoute();
 const router = useRouter();
 const email = ref('');
 const password = ref('');
+const passwordVisible = ref(false);
 const errorMessage = ref('');
 const loading = ref(false);
 const registrationSucceeded = computed(() => route.query.cadastro === 'sucesso');
