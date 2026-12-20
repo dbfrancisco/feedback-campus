@@ -71,7 +71,7 @@ Faça estes passos uma vez para preparar o projeto neste computador:
 
 ## Iniciar o projeto
 
-Depois da configuração inicial, inicie o MariaDB e abra **dois terminais** na pasta raiz do projeto.
+Depois da configuração inicial, inicie o MariaDB e abra **dois terminais** na pasta raiz do projeto. Sempre que for testar o projeto, siga esta ordem: primeiro inicie a API e depois o frontend.
 
 No primeiro terminal, inicie a API e deixe o terminal aberto:
 
@@ -89,7 +89,7 @@ npm run dev
 
 Abra no navegador o endereço local informado pelo Vite, normalmente `http://localhost:5173`. O frontend depende da API, então os dois terminais e o MariaDB precisam continuar ativos enquanto você usa o projeto.
 
-Não é necessário repetir `npm install` a cada inicialização; use-o novamente se as dependências mudarem ou se a pasta `node_modules` tiver sido removida. Também não é necessário repetir `npm run db:seed` no uso normal. O `npm run dev` é executado dentro de `frontend`; não há um comando de desenvolvimento configurado na raiz do projeto.
+Não é necessário repetir `npm install` a cada inicialização; use-o novamente se as dependências mudarem ou se a pasta `node_modules` tiver sido removida. Também não é necessário repetir `npm run db:seed` no uso normal.
 
 O backend testa a conexão com MariaDB antes de começar a escutar. A rota de saúde é `http://localhost:3000/api/health`. O Vite encaminha requisições `/api` para `http://localhost:3000`.
 
