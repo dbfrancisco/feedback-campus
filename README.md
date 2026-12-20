@@ -39,49 +39,57 @@ docs/
 - npm.
 - MariaDB disponível localmente ou em um servidor acessível.
 
-## Banco de dados e configuração
+## Primeira configuração
 
-1. Execute `backend/database/schema.sql` em uma instância MariaDB para criar o banco e as seis tabelas do sistema.
-2. Copie `backend/.env.example` para `backend/.env` e preencha os valores locais. O arquivo real `.env` não deve ser compartilhado nem versionado.
-3. Configure, no mínimo, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `JWT_SECRET` e `JWT_EXPIRES_IN`. `PORT` define a porta da API e usa `3000` como padrão.
-4. Configure `ADMIN_NAME`, `ADMIN_EMAIL` e `ADMIN_PASSWORD` para preparar a conta administrativa inicial. O seed exige uma senha de pelo menos 12 caracteres. Ele preserva a conta se o e-mail já pertencer a um administrador e não promove uma conta de aluno.
-5. Execute o seed a partir da pasta `backend`:
+Faça estes passos uma vez para preparar o projeto neste computador:
+
+1. Inicie o MariaDB e execute `backend/database/schema.sql` para criar o banco e as seis tabelas do sistema.
+2. Copie `backend/.env.example` para `backend/.env` e preencha os valores locais. No Windows PowerShell, na pasta raiz do projeto, use:
 
    ```powershell
+   Copy-Item backend\.env.example backend\.env
+   ```
+
+   Configure, no mínimo, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `JWT_SECRET` e `JWT_EXPIRES_IN`. `PORT` define a porta da API e usa `3000` como padrão. Para preparar a conta administrativa inicial, configure também `ADMIN_NAME`, `ADMIN_EMAIL` e `ADMIN_PASSWORD`. A senha do administrador deve ter pelo menos 12 caracteres.
+
+   O arquivo `backend/.env` contém configurações locais e não deve ser compartilhado nem versionado. Use credenciais próprias e guarde-as em segurança.
+3. Instale as dependências do backend e prepare os dados iniciais:
+
+   ```powershell
+   cd backend
+   npm install
    npm run db:seed
    ```
 
-O seed também prepara as categorias padrão. Use credenciais escolhidas e guardadas localmente; este README não contém senhas nem outros segredos.
+   O seed cria a conta administrativa inicial, se ela ainda não existir, e prepara as categorias padrão. **Ele não apaga os dados existentes**: preserva a conta se o e-mail já pertencer a um administrador e mantém as categorias existentes. Se o e-mail pertencer a uma conta de aluno, o seed cancela sem promovê-la. Não é necessário executar o seed a cada inicialização.
+4. Em outro terminal, instale as dependências do frontend:
 
-## Instalação e execução
+   ```powershell
+   cd frontend
+   npm install
+   ```
 
-Instale as dependências em cada pasta:
+## Iniciar o projeto
 
-```powershell
-Set-Location backend
-npm install
-```
+Depois da configuração inicial, inicie o MariaDB e abra **dois terminais** na pasta raiz do projeto.
 
-Em outro terminal:
-
-```powershell
-Set-Location frontend
-npm install
-```
-
-Inicie a API:
+No primeiro terminal, inicie a API e deixe o terminal aberto:
 
 ```powershell
-Set-Location backend
+cd backend
 npm start
 ```
 
-Inicie o frontend em outro terminal:
+No segundo terminal, inicie o frontend e deixe o terminal aberto:
 
 ```powershell
-Set-Location frontend
+cd frontend
 npm run dev
 ```
+
+Abra no navegador o endereço local informado pelo Vite, normalmente `http://localhost:5173`. O frontend depende da API, então os dois terminais e o MariaDB precisam continuar ativos enquanto você usa o projeto.
+
+Não é necessário repetir `npm install` a cada inicialização; use-o novamente se as dependências mudarem ou se a pasta `node_modules` tiver sido removida. Também não é necessário repetir `npm run db:seed` no uso normal. O `npm run dev` é executado dentro de `frontend`; não há um comando de desenvolvimento configurado na raiz do projeto.
 
 O backend testa a conexão com MariaDB antes de começar a escutar. A rota de saúde é `http://localhost:3000/api/health`. O Vite encaminha requisições `/api` para `http://localhost:3000`.
 
