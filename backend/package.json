@@ -1,0 +1,21 @@
+{
+  "name": "feedback-campus-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API do Feedback Campus",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "db:seed": "node database/seed.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.27.0"
+  }
+}

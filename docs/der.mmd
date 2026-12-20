@@ -1,0 +1,72 @@
+erDiagram
+    usuarios ||--o{ feedbacks : "envia"
+    feedbacks ||--|{ feedback_categorias : "possui"
+    categorias ||--o{ feedback_categorias : "classifica"
+    feedbacks ||--o{ mensagens : "recebe"
+    usuarios ||--o{ mensagens : "envia"
+    feedbacks ||--|{ historico_status : "possui historico"
+    usuarios o|--o{ historico_status : "registra como ator"
+
+    usuarios {
+        BIGINT id PK
+        VARCHAR(120) nome
+        VARCHAR(254) email UK
+        VARCHAR(255) senha_hash
+        ENUM perfil
+        BOOLEAN ativo
+        DATETIME criado_em
+        DATETIME atualizado_em
+    }
+
+    feedbacks {
+        BIGINT id PK
+        BIGINT usuario_id FK
+        VARCHAR(160) titulo
+        TEXT descricao
+        BOOLEAN anonimo
+        ENUM status
+        DATETIME criado_em
+        DATETIME atualizado_em
+        DATETIME arquivado_em "NULL para feedback ativo"
+    }
+
+    categorias {
+        BIGINT id PK
+        VARCHAR(100) nome UK
+        VARCHAR(255) descricao "opcional"
+        BOOLEAN ativa
+        DATETIME criado_em
+        DATETIME atualizado_em
+    }
+
+    feedback_categorias {
+        BIGINT feedback_id PK, FK
+        BIGINT categoria_id PK, FK
+    }
+
+    mensagens {
+        BIGINT id PK
+        BIGINT feedback_id FK
+        BIGINT autor_usuario_id FK
+        TEXT conteudo
+        DATETIME criado_em
+    }
+
+    historico_status {
+        BIGINT id PK
+        BIGINT feedback_id FK
+        BIGINT usuario_id FK "NULL para evento do sistema"
+        ENUM status_anterior "NULL no registro inicial"
+        ENUM status_novo
+        VARCHAR(500) observacao "opcional"
+        DATETIME criado_em
+    }
+
+%% MariaDB: todas as colunas id (PK simples) e todas as FKs usam BIGINT UNSIGNED.
+%% As colunas id das entidades principais usam AUTO_INCREMENT; feedback_categorias possui PK composta sem coluna id.
+%% Todas as FKs são NOT NULL, exceto historico_status.usuario_id, que é BIGINT UNSIGNED NULL.
+%% email e categorias.nome são únicos; ativo/ativa e anonimo são BOOLEAN.
+%% perfil: 'aluno' ou 'administrador'.
+%% status/status_anterior/status_novo: 'recebido', 'em_analise', 'respondido' ou 'concluido'.
+%% Cada feedback exige uma ou mais categorias ativas; validar no serviço e na transação.
+%% Exclusões da aplicação são lógicas; não apagar fisicamente em cascata.
